@@ -52,6 +52,7 @@ textarea{position:relative;z-index:1;display:block;overflow-y:scroll;padding:0;m
 .hl{position:absolute;top:0;bottom:0;right:0;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;font:inherit;font-size:16px;line-height:1.8;color:transparent;pointer-events:none;padding:0;margin:0}
 .hl mark{color:transparent;background:rgba(255,196,0,.38);border-radius:3px}
 .hl mark.cur{background:rgba(255,140,0,.65)}
+.ver{text-align:center;font-size:11.5px;color:var(--mute);margin:18px 0 6px;opacity:.8}
 </style>
 </head>
 <body>
@@ -70,6 +71,7 @@ textarea{position:relative;z-index:1;display:block;overflow-y:scroll;padding:0;m
 <button class="btn del" id="bd">حذف الملف</button>
 </div>
 <div id="msg"></div>
+<div class="ver">إصدار التطبيق 6 (بحث + وضع داكن هادي)</div>
 </div>
 <script src="jszip.min.js"></script>
 <script>
@@ -227,7 +229,9 @@ document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(tm==='auto')applyTheme('auto')})}catch(e){}
 applyTheme(tm);
 load();renderTabs();fill();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+if("serviceWorker" in navigator){var hadCtl=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadCtl&&!window.__r){window.__r=1;location.reload()}});
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})}
 })();
 </script>
 </body>
