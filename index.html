@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>ملفات مميزات سامسونج</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a1428">
+<meta name="theme-color" content="#101215">
 <link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#e8f1fc;--card:rgba(255,255,255,.55);--line:rgba(255,255,255,.75);--sh:rgba(18,89,195,.18);--text:#0b1d3a;--mute:#4d5f7e;--accent:#1259c3;--accent2:#00a8e8;--onacc:#fff;--b1:#8bbcff;--b2:#a6ecff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060e1f;--card:rgba(24,42,80,.45);--line:rgba(140,180,255,.22);--sh:rgba(0,0,0,.45);--text:#e8f0ff;--mute:#9fb2d3;--accent:#2f8cff;--accent2:#27d3ff;--onacc:#06142c;--b1:#1b4fb8;--b2:#0b8fb8}}
-:root[data-theme="dark"]{--bg:#060e1f;--card:rgba(24,42,80,.45);--line:rgba(140,180,255,.22);--sh:rgba(0,0,0,.45);--text:#e8f0ff;--mute:#9fb2d3;--accent:#2f8cff;--accent2:#27d3ff;--onacc:#06142c;--b1:#1b4fb8;--b2:#0b8fb8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101215;--card:rgba(34,38,46,.55);--line:rgba(190,200,220,.16);--sh:rgba(0,0,0,.5);--text:#e6e8ec;--mute:#9aa1ae;--accent:#6e9bd1;--accent2:#7fb5c4;--onacc:#0d1117;--b1:#1f2a3a;--b2:#1c3138}}
+:root[data-theme="dark"]{--bg:#101215;--card:rgba(34,38,46,.55);--line:rgba(190,200,220,.16);--sh:rgba(0,0,0,.5);--text:#e6e8ec;--mute:#9aa1ae;--accent:#6e9bd1;--accent2:#7fb5c4;--onacc:#0d1117;--b1:#1f2a3a;--b2:#1c3138}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}
@@ -40,15 +40,28 @@ textarea{width:100%;min-height:50vh;resize:vertical;border:0;outline:0;backgroun
 .seg button{border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:6px 11px;border-radius:11px;cursor:pointer}
 .seg button.on{background:var(--accent);color:var(--onacc);font-weight:700}
 input.name{border-bottom-color:var(--line)}
+
+.tools{display:flex;gap:8px;align-items:center}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sbar{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.sbar[hidden]{display:none}
+.sbar input{flex:1;min-width:0;font:inherit;font-size:15px;border:0;outline:0;background:transparent;color:var(--text)}
+#sc{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.tawrap{position:relative}
+textarea{position:relative;z-index:1;display:block;overflow-y:scroll;padding:0;margin:0}
+.hl{position:absolute;top:0;bottom:0;right:0;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;font:inherit;font-size:16px;line-height:1.8;color:transparent;pointer-events:none;padding:0;margin:0}
+.hl mark{color:transparent;background:rgba(255,196,0,.38);border-radius:3px}
+.hl mark.cur{background:rgba(255,140,0,.65)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><h1>ملفات مميزات سامسونج</h1><div class="seg" id="seg"><button data-m="auto">تلقائي</button><button data-m="light">فاتح</button><button data-m="dark">داكن</button></div></div>
+<div class="top"><h1>ملفات مميزات سامسونج</h1><div class="tools"><button class="ib" id="sb" aria-label="بحث"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><div class="seg" id="seg"><button data-m="auto">تلقائي</button><button data-m="light">فاتح</button><button data-m="dark">داكن</button></div></div></div>
 <div class="tabs" id="tabs"></div>
+<div class="card sbar" id="sbar" hidden><input id="sq" type="search" placeholder="ابحث داخل الملف" autocomplete="off"><span id="sc"></span><button class="ib" id="sp" aria-label="السابق">↑</button><button class="ib" id="sn" aria-label="التالي">↓</button><button class="ib" id="sx" aria-label="إغلاق">✕</button></div>
 <div class="card">
 <input class="name" id="name" placeholder="اسم الملف">
-<textarea id="text" placeholder="1. عنوان الميزة&#10;اكتب شرحها هنا..."></textarea>
+<div class="tawrap"><div class="hl" id="hl" aria-hidden="true"></div><textarea id="text" placeholder="1. عنوان الميزة&#10;اكتب شرحها هنا..."></textarea></div>
 <p class="hint">اكتب رقم ونقطة في أول السطر (مثل 1.) ويبقى عنوان، وأي سطر بعده يبقى شرح للعنوان.</p>
 </div>
 <div class="bar">
@@ -75,9 +88,9 @@ function renderTabs(){var t=$('tabs');t.textContent='';
   b.onclick=function(){cur=f.id;save();renderTabs();fill()};t.appendChild(b)});
  var a=document.createElement('button');a.className='tab add';a.textContent='+ ملف جديد';
  a.onclick=function(){var f={id:uid(),name:'ملف جديد',text:''};files.push(f);cur=f.id;save();renderTabs();fill();$('name').select()};t.appendChild(a)}
-function fill(){var f=get();$('name').value=f.name;$('text').value=f.text;say('')}
+function fill(){var f=get();$('name').value=f.name;$('text').value=f.text;say('');if(!$('sbar').hidden)runSearch(false)}
 $('name').oninput=function(){get().name=this.value;save();renderTabs()};
-$('text').oninput=function(){get().text=this.value;save()};
+$('text').oninput=function(){get().text=this.value;save();if(!$('sbar').hidden)runSearch(false)};
 $('bd').onclick=function(){
  if(this.dataset.arm!=='1'){this.dataset.arm='1';this.textContent='اضغط تاني للتأكيد';var s=this;setTimeout(function(){s.dataset.arm='';s.textContent='حذف الملف'},3000);return}
  this.dataset.arm='';this.textContent='حذف الملف';
@@ -181,10 +194,33 @@ async function exportPdf(){
 function wrapBtn(id,fn){$(id).onclick=async function(){var b=this;b.disabled=true;say('جاري التجهيز...');
  try{await fn()}catch(e){say('حصلت مشكلة في التصدير.')}b.disabled=false}}
 wrapBtn('bw',exportWord);wrapBtn('bp',exportPdf);
+function nz(s){return s.toLowerCase().replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632)})}
+var sm=[],si=0,sl=0;
+function sync(){var ta=$('text'),h=$('hl');h.style.width=ta.clientWidth+'px';h.scrollTop=ta.scrollTop}
+function paint(){var t=$('text').value,h='',p=0;
+ sm.forEach(function(m,i){h+=esc(t.slice(p,m))+'<mark'+(i===si?' class="cur"':'')+'>'+esc(t.slice(m,m+sl))+'</mark>';p=m+sl});
+ $('hl').innerHTML=h+esc(t.slice(p))+'\u200b';sync()}
+function caretTop(ta,pos){var d=document.createElement('div'),cs=getComputedStyle(ta);
+ ['fontFamily','fontSize','lineHeight','letterSpacing','wordSpacing','direction'].forEach(function(k){d.style[k]=cs[k]});
+ d.style.position='absolute';d.style.visibility='hidden';d.style.left='-9999px';d.style.top='0';d.style.whiteSpace='pre-wrap';d.style.overflowWrap='break-word';d.style.width=ta.clientWidth+'px';
+ d.textContent=ta.value.slice(0,pos);var sp=document.createElement('span');sp.textContent='\u200b';d.appendChild(sp);document.body.appendChild(d);var t=sp.offsetTop;document.body.removeChild(d);return t}
+function reveal(){if(!sm.length)return;var ta=$('text');ta.scrollTop=Math.max(0,caretTop(ta,sm[si])-ta.clientHeight/3);sync()}
+function runSearch(jump){var q=nz($('sq').value.trim()),t=nz($('text').value);sm=[];sl=q.length;
+ if(q){var i=0;while((i=t.indexOf(q,i))>-1){sm.push(i);i+=q.length}}
+ if(si>=sm.length)si=0;
+ $('sc').textContent=sm.length?(si+1)+' / '+sm.length:(q?'لا نتائج':'');
+ paint();if(jump)reveal()}
+function go(d){if(!sm.length)return;si=(si+d+sm.length)%sm.length;$('sc').textContent=(si+1)+' / '+sm.length;paint();reveal()}
+function closeSearch(){$('sbar').hidden=true;sm=[];$('hl').innerHTML=''}
+$('sb').onclick=function(){if($('sbar').hidden){$('sbar').hidden=false;$('sq').focus();runSearch(true)}else closeSearch()};
+$('sx').onclick=closeSearch;$('sn').onclick=function(){go(1)};$('sp').onclick=function(){go(-1)};
+$('sq').oninput=function(){si=0;runSearch(true)};
+$('sq').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go(e.shiftKey?-1:1)}else if(e.key==='Escape')closeSearch()};
+$('text').addEventListener('scroll',sync);window.addEventListener('resize',sync);
 var TK='sf-theme';
 function applyTheme(m){var r=document.documentElement;if(m==='light'||m==='dark')r.setAttribute('data-theme',m);else r.removeAttribute('data-theme');
  var dark=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
- var t=document.querySelector('meta[name="theme-color"]');if(t)t.content=dark?'#060e1f':'#e8f1fc';
+ var t=document.querySelector('meta[name="theme-color"]');if(t)t.content=dark?'#101215':'#e8f1fc';
  document.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
 var tm='auto';try{tm=localStorage.getItem(TK)||'auto'}catch(e){}
 document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){tm=b.dataset.m;try{localStorage.setItem(TK,tm)}catch(e){}applyTheme(tm)}});
